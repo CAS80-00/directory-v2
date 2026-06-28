@@ -11,7 +11,8 @@
     "#*": "./*.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.2.1",
+    "react-router": "^8.0.1"
   },
   "devDependencies": {
     "supertest": "^7.1.0",
@@ -19,5 +20,18 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "version": "1.0.0",
+  "description": "The organization is pleased with your work in creating the proof-of-concept employee-management API.\r Take your work to the next level by adding middleware and organizing your endpoints into routers!",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CAS80-00/directory-v2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CAS80-00/directory-v2/issues"
+  },
+  "homepage": "https://github.com/CAS80-00/directory-v2#readme"
 }

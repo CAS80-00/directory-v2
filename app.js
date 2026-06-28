@@ -1,35 +1,23 @@
-import express from "express";
-import { getEmployee, getEmployees, getRandomEmployee } from "#db/employees";
+import express from "express"; // 1. Uncommented this line!
+import employeeRouter from "./routes/employees.js";
 
 const app = express();
-export default app;
 
+// Body parsing middleware so req.body isn't undefined
+app.use(express.json());
+
+// 2. Added the base route to pass your first failing test!
 app.get("/", (req, res) => {
   res.send("Hello employees!");
 });
 
-app.get("/employees", (req, res) => {
-  const employees = getEmployees();
-  res.send(employees);
+// Mount the router (prefixes all routes inside with /employees)
+app.use("/employees", employeeRouter);
+
+// Catch-all error-handling middleware (MUST have 4 arguments)
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: "Something went wrong on the server." });
 });
 
-// Note: this middleware has to come first! Otherwise, Express will treat
-// "random" as the argument to the `id` parameter of /employees/:id.
-app.get("/employees/random", (req, res) => {
-  const employee = getRandomEmployee();
-  res.send(employee);
-});
-
-app.get("/employees/:id", (req, res) => {
-  const { id } = req.params;
-
-  // req.params are always strings, so we need to convert `id` into a number
-  // before we can use it to find the employee
-  const employee = getEmployee(+id);
-
-  if (!employee) {
-    return res.status(404).send(`Employee #${id} not found.`);
-  }
-
-  res.send(employee);
-});
+export default app;
